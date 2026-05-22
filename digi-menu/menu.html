@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Menu</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+    <!-- Header Actions -->
+    <header>
+        <h1>Our Menu</h1>
+        <div class="actions">
+            
+            <button id="manager-btn" onclick="toggleManagerMode()">⚙️ Manager Login</button>
+        </div>
+    </header>
+
+    <!-- Admin Control Panel (Hidden by default) -->
+    <!-- Manager Section -->
+<div id="manager-section" class="hidden">
+    <!-- Login Panel (Shown first) -->
+    <div id="login-panel">
+        <h3>Manager Login</h3>
+        <div class="login-form">
+            <input type="password" id="password-input" placeholder="Enter Password">
+            <button onclick="submitPassword()">Login</button>
+            <button onclick="exitManagerMode()" class="secondary">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Admin Control Panel (Hidden until logged in) -->
+    <div id="admin-panel" class="hidden">
+        <h3>Manager Panel</h3>
+        <button onclick="showAddItemModal()">➕ Add New Dish</button>
+        <button onclick="exitManagerMode()" class="danger">Logout</button>
+    </div>
+</div>
+
+
+    <!-- Menu Grid -->
+    <main id="menu-container">
+        <!-- JavaScript will insert menu items here -->
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div id="item-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Add Dish</h3>
+            <input type="hidden" id="edit-index">
+            <label>Dish Name:</label>
+            <input type="text" id="dish-name" required>
+            <label>Price:</label>
+            <input type="number" id="dish-price" step="0.01" required>
+            <label>Description:</label>
+            <textarea id="dish-desc"></textarea>
+            <div class="modal-actions">
+                <button onclick="saveItem()">Save</button>
+                <button onclick="closeModal()" class="secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu.js"></script>
+</body>
+</html>
